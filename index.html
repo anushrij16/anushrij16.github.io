@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Anushri J | Engineering Student &amp; Software Portfolio</title>
+  <meta name="description" content="Portfolio of Anushri J — B.E. ECE (2028, CGPA 8.46) at Sri Shakthi Institute of Engineering and Technology. Exploring AI, full-stack web, and Android mobile development.">
+  <meta name="theme-color" content="#fdfaf8">
+  <meta property="og:title" content="Anushri J | Engineering Student &amp; Software Portfolio">
+  <meta property="og:description" content="Explore projects across AI, full-stack web, Android (Jetpack Compose), and IoT, plus IEEE &amp; hackathon achievements and certifications.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <div id="scroll-progress" class="scroll-progress" aria-hidden="true"></div>
+  <canvas id="pastel-canvas" class="pastel-canvas" aria-hidden="true"></canvas>
+
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#top" aria-label="Anushri J Home">
+        <span class="brand-mark" aria-hidden="true">AJ</span>
+        <span class="brand-text">Anushri <span class="brand-accent">J</span></span>
+      </a>
+
+      <nav class="site-nav" aria-label="Primary navigation">
+        <ul>
+          <li><a href="#about">About</a></li>
+          <li><a href="#skills">Skills</a></li>
+          <li><a href="#projects">Projects</a></li>
+          <li><a href="#achievements">Achievements</a></li>
+          <li><a href="#certifications">Certifications</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" id="fx-toggle" class="icon-btn">Pause FX</button>
+        <button type="button" id="theme-toggle" class="icon-btn" aria-label="Switch color theme" title="Toggle Pastel / Twilight theme">
+          <span class="theme-label" aria-hidden="true">Twilight</span>
+        </button>
+        <button type="button" id="print-resume" class="btn btn-outline btn-sm">Save Resume PDF</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <!-- Hero -->
+    <section id="top" class="hero section">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow">
+            <span class="status-dot" aria-hidden="true"></span>
+            <span>B.E. ECE '28 &bull; CGPA 8.46 &bull; Coimbatore, India</span>
+          </p>
+
+          <h1 class="hero-title">
+            <span class="hero-kicker">Aspiring Software Engineer</span>
+            <span class="hero-name">Anushri J</span>
+          </h1>
+
+          <p class="hero-subtitle">
+            Turning ideas into real-world projects across AI, Full-Stack Web &amp; Mobile Development
+          </p>
+
+          <p class="hero-summary">
+            I'm an engineering student at <strong>Sri Shakthi Institute of Engineering and Technology</strong> building thoughtful software across <strong>Agentic AI, React &amp; TypeScript web apps, FastAPI/Flask backends, and Jetpack Compose Android applications</strong>. IEEE conference presenter, Smart India Hackathon 2026 participant, and hackathon organizer.
+          </p>
+
+          <div class="hero-cta">
+            <a class="btn btn-primary" href="#projects">Explore 8 Projects</a>
+            <a class="btn btn-secondary" href="https://github.com/anushrij16" target="_blank" rel="noopener noreferrer">
+              <svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true" fill="currentColor"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.11.79-.25.79-.56v-2c-3.22.7-3.9-1.39-3.9-1.39-.53-1.34-1.29-1.7-1.29-1.7-1.05-.72.08-.71.08-.71 1.16.08 1.78 1.2 1.78 1.2 1.03 1.77 2.71 1.26 3.37.96.1-.75.4-1.26.73-1.55-2.57-.29-5.27-1.28-5.27-5.72 0-1.26.45-2.3 1.19-3.11-.12-.29-.52-1.47.11-3.07 0 0 .97-.31 3.18 1.19a11.06 11.06 0 0 1 5.8 0c2.21-1.5 3.18-1.19 3.18-1.19.63 1.6.23 2.78.11 3.07.74.81 1.19 1.85 1.19 3.11 0 4.45-2.71 5.42-5.29 5.71.41.36.78 1.06.78 2.15v3.18c0 .31.21.68.8.56A11.5 11.5 0 0 0 12 .5Z"/></svg>
+              GitHub
+            </a>
+            <a class="btn btn-secondary" href="https://www.linkedin.com/in/anushri-j-549a64323/" target="_blank" rel="noopener noreferrer">
+              <svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true" fill="currentColor"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77Z"/></svg>
+              LinkedIn
+            </a>
+            <a class="btn btn-outline" href="mailto:anushj1626@gmail.com">Email Me</a>
+          </div>
+
+          <dl class="hero-metrics">
+            <div class="metric-card pastel-lav">
+              <dt>Academic CGPA</dt>
+              <dd>8.46 / 10</dd>
+            </div>
+            <div class="metric-card pastel-rose">
+              <dt>Active Projects</dt>
+              <dd>8 Public Tools</dd>
+            </div>
+            <div class="metric-card pastel-mint">
+              <dt>Recognition</dt>
+              <dd>5 Honors &amp; IEEE</dd>
+            </div>
+            <div class="metric-card pastel-peach">
+              <dt>Credentials</dt>
+              <dd>4 Certifications</dd>
+            </div>
+          </dl>
+        </div>
+
+        <aside class="hero-profile-card" aria-label="Profile overview">
+          <div class="avatar-wrap">
+            <div class="avatar-halo" aria-hidden="true"></div>
+            <div class="avatar-frame">
+              <img
+                src="profile.jpg"
+                alt="Portrait of Anushri J"
+                width="460"
+                height="460"
+                fetchpriority="high"
+              >
+            </div>
+          </div>
+
+          <div class="profile-identity">
+            <p class="profile-handle">@anushrij16</p>
+            <p class="profile-role">B.E. Electronics &amp; Communication Engineering (2028)</p>
+          </div>
+
+          <div class="quick-contact-pills">
+            <a class="contact-pill pill-mint" href="mailto:anushj1626@gmail.com">
+              <span>Email</span>
+              <strong>anushj1626@gmail.com</strong>
+            </a>
+            <a class="contact-pill pill-peach" href="tel:+918807354215">
+              <span>Phone</span>
+              <strong>+91 8807354215</strong>
+            </a>
+          </div>
+
+          <div class="learning-box">
+            <p class="learning-title">Current Learning &amp; Focus</p>
+            <ul class="tag-list">
+              <li class="tone-lav">Agentic AI &amp; Automation</li>
+              <li class="tone-rose">Full-Stack &amp; Front-End</li>
+              <li class="tone-mint">Android Development</li>
+              <li class="tone-peach">Cloud &amp; CI/CD</li>
+            </ul>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- About & Education -->
+    <section id="about" class="section section-alt">
+      <div class="container">
+        <div class="section-head">
+          <p class="section-tag">About &amp; Background</p>
+          <h2>Education &amp; Career Interests</h2>
+          <p class="section-desc">Bridging electronics foundations with modern software engineering, artificial intelligence, and mobile product design.</p>
+        </div>
+
+        <div class="about-grid">
+          <article class="card about-card">
+            <span class="badge tone-rose">Academic Profile</span>
+            <h3>B.E. Electronics and Communication Engineering</h3>
+            <p class="org">Sri Shakthi Institute of Engineering and Technology, Coimbatore</p>
+            <p class="meta-line">Expected Graduation: <strong>2028</strong> &bull; CGPA: <strong>8.46</strong> &bull; Coimbatore, Tamil Nadu, India</p>
+            <p class="card-body-text">
+              Passionate about turning practical ideas into working software—ranging from AI-assisted code review platforms and native Android weather intelligence to touchless computer-vision utilities and IoT hardware prototypes.
+            </p>
+          </article>
+
+          <article class="card interests-card">
+            <span class="badge tone-lav">Focus Areas</span>
+            <h3>Career &amp; Engineering Interests</h3>
+            <ul class="tag-list">
+              <li class="tone-lav">Software Engineering</li>
+              <li class="tone-rose">Artificial Intelligence</li>
+              <li class="tone-mint">Machine Learning</li>
+              <li class="tone-peach">Agentic AI</li>
+              <li class="tone-lav">Full-Stack Development</li>
+              <li class="tone-rose">Front-End Development</li>
+              <li class="tone-mint">Mobile Application Development</li>
+              <li class="tone-peach">Data Analytics</li>
+              <li class="tone-lav">Cloud and DevOps</li>
+              <li class="tone-mint">IoT and Embedded Systems</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Technical Skills -->
+    <section id="skills" class="section">
+      <div class="container">
+        <div class="section-head">
+          <p class="section-tag">Capabilities</p>
+          <h2>Technical Skills</h2>
+          <p class="section-desc">Confirmed engineering stack across software, web, mobile, cloud, AI/ML, and embedded systems, plus technologies verified across public repositories.</p>
+        </div>
+
+        <div class="skills-grid">
+          <article class="card skill-card">
+            <span class="skill-dot dot-lav" aria-hidden="true"></span>
+            <h3>Programming Languages</h3>
+            <ul class="tag-list">
+              <li class="tone-lav">Python</li>
+              <li class="tone-lav">Java</li>
+              <li class="tone-lav">C</li>
+              <li class="tone-lav">Kotlin</li>
+              <li class="tone-lav">JavaScript</li>
+              <li class="tone-lav">TypeScript</li>
+            </ul>
+          </article>
+
+          <article class="card skill-card">
+            <span class="skill-dot dot-rose" aria-hidden="true"></span>
+            <h3>Web &amp; Backend</h3>
+            <ul class="tag-list">
+              <li class="tone-rose">React</li>
+              <li class="tone-rose">Vite</li>
+              <li class="tone-rose">Tailwind CSS</li>
+              <li class="tone-rose">HTML &amp; CSS</li>
+              <li class="tone-rose">REST APIs</li>
+              <li class="tone-rose">FastAPI</li>
+              <li class="tone-rose">Flask</li>
+            </ul>
+          </article>
+
+          <article class="card skill-card">
+            <span class="skill-dot dot-mint" aria-hidden="true"></span>
+            <h3>Mobile Development</h3>
+            <ul class="tag-list">
+              <li class="tone-mint">Android</li>
+              <li class="tone-mint">Jetpack Compose</li>
+              <li class="tone-mint">Material 3</li>
+              <li class="tone-mint">React Native</li>
+              <li class="tone-mint">Retrofit</li>
+              <li class="tone-mint">Room</li>
+              <li class="tone-mint">DataStore</li>
+              <li class="tone-mint">Coroutines</li>
+              <li class="tone-mint">WorkManager</li>
+            </ul>
+          </article>
+
+          <article class="card skill-card">
+            <span class="skill-dot dot-peach" aria-hidden="true"></span>
+            <h3>Cloud, Databases &amp; DevOps</h3>
+            <ul class="tag-list">
+              <li class="tone-peach">Firebase Auth</li>
+              <li class="tone-peach">Firestore</li>
+              <li class="tone-peach">Supabase</li>
+              <li class="tone-peach">PostgreSQL</li>
+              <li class="tone-peach">Docker &amp; Compose</li>
+              <li class="tone-peach">GitHub Actions</li>
+              <li class="tone-peach">Netlify &amp; Vercel</li>
+            </ul>
+          </article>
+
+          <article class="card skill-card">
+            <span class="skill-dot dot-lav" aria-hidden="true"></span>
+            <h3>AI &amp; Machine Learning</h3>
+            <ul class="tag-list">
+              <li class="tone-lav">Python ML Models</li>
+              <li class="tone-lav">OpenCV</li>
+              <li class="tone-lav">MediaPipe</li>
+              <li class="tone-lav">OpenAI API</li>
+              <li class="tone-lav">Gemini API</li>
+              <li class="tone-lav">Data Preprocessing</li>
+              <li class="tone-lav">Model Evaluation</li>
+              <li class="tone-lav">Kaggle</li>
+            </ul>
+          </article>
+
+          <article class="card skill-card">
+            <span class="skill-dot dot-mint" aria-hidden="true"></span>
+            <h3>IoT &amp; Engineering Practices</h3>
+            <ul class="tag-list">
+              <li class="tone-mint">Arduino &amp; RFID</li>
+              <li class="tone-mint">Load Cells &amp; Sensors</li>
+              <li class="tone-mint">DWIN Display</li>
+              <li class="tone-rose">Git &amp; GitHub</li>
+              <li class="tone-rose">CI/CD &amp; pytest</li>
+              <li class="tone-rose">MVVM &amp; Clean Arch</li>
+              <li class="tone-rose">Prompt Engineering</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Projects -->
+    <section id="projects" class="section section-alt">
+      <div class="container">
+        <div class="section-head">
+          <p class="section-tag">Portfolio Directory</p>
+          <h2>Featured &amp; Public Projects</h2>
+          <p class="section-desc">Explore all 8 active public repositories under <code>anushrij16</code>, spanning AI tooling, Android apps, full-stack web applications, and utilities.</p>
+        </div>
+
+        <search class="project-controls" aria-label="Filter projects">
+          <div class="filter-pills" role="group" aria-label="Category filter">
+            <button type="button" class="filter-btn is-active" data-filter="all" aria-pressed="true">All (8)</button>
+            <button type="button" class="filter-btn" data-filter="ai" aria-pressed="false">AI &amp; Computer Vision</button>
+            <button type="button" class="filter-btn" data-filter="mobile" aria-pressed="false">Mobile &amp; Android</button>
+            <button type="button" class="filter-btn" data-filter="web" aria-pressed="false">Web &amp; Full-Stack</button>
+            <button type="button" class="filter-btn" data-filter="learning" aria-pressed="false">Utilities &amp; Learning</button>
+          </div>
+          <div class="search-box">
+            <label class="sr-only" for="project-search">Search projects</label>
+            <input type="search" id="project-search" placeholder="Search projects (e.g., Kotlin, FastAPI, OpenCV, Weather)..." autocomplete="off">
+          </div>
+        </search>
+
+        <p id="project-count" class="results-status" aria-live="polite">Showing 8 of 8 projects</p>
+
+        <div id="projects-grid" class="projects-grid"></div>
+      </div>
+    </section>
+
+    <!-- Achievements & Leadership -->
+    <section id="achievements" class="section">
+      <div class="container">
+        <div class="section-head">
+          <p class="section-tag">Honors &amp; Impact</p>
+          <h2>Achievements &amp; Leadership</h2>
+          <p class="section-desc">Technical competitions, academic research presentations, hackathons, and student leadership.</p>
+        </div>
+
+        <div class="achievements-grid">
+          <article class="card record-card highlight">
+            <span class="rank-pill tone-rose">2nd Place</span>
+            <h3>Best Manager Technical Event</h3>
+            <p class="org">Udhayam 2026 &bull; KIT College</p>
+            <p>Awarded Second Place in the Best Manager Technical Event at Udhayam 2026.</p>
+          </article>
+
+          <article class="card record-card highlight">
+            <span class="rank-pill tone-lav">2nd Prize</span>
+            <h3>Paper Presentation</h3>
+            <p class="org">KPR Institute of Engineering and Technology</p>
+            <p>Won Second Prize for technical paper presentation and engineering communication.</p>
+          </article>
+
+          <article class="card record-card">
+            <span class="rank-pill tone-mint">IEEE Presenter</span>
+            <h3>IEEE International Conference</h3>
+            <p class="org">NIT Srinagar</p>
+            <p>Presented research work at the IEEE International Conference hosted at NIT Srinagar.</p>
+          </article>
+
+          <article class="card record-card">
+            <span class="rank-pill tone-peach">Hackathon</span>
+            <h3>Smart India Hackathon 2026</h3>
+            <p class="org">College-Level Selection</p>
+            <p>Built and presented the <strong>MausamIQ</strong> and <strong>VeriMetrix</strong> prototypes at SIH 2026.</p>
+          </article>
+
+          <article class="card record-card">
+            <span class="rank-pill tone-lav">Leadership</span>
+            <h3>e-tronix Hackathon Organizer</h3>
+            <p class="org">Sri Shakthi Institute of Engineering and Technology</p>
+            <p>Organized and coordinated the e-tronix Hackathon on campus.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Certifications -->
+    <section id="certifications" class="section section-alt">
+      <div class="container">
+        <div class="section-head">
+          <p class="section-tag">Verified Credentials</p>
+          <h2>Certifications &amp; Simulations</h2>
+          <p class="section-desc">Industry job simulations and certified programming foundations.</p>
+        </div>
+
+        <div class="certs-grid">
+          <article class="card cert-card">
+            <div class="cert-icon tone-lav" aria-hidden="true">01</div>
+            <div>
+              <h3>GenAI Powered Data Analytics Job Simulation</h3>
+              <p class="org">Tata &bull; Forage</p>
+              <p class="cert-note">Applied generative AI workflows to exploratory data analytics and business insights.</p>
+            </div>
+          </article>
+
+          <article class="card cert-card">
+            <div class="cert-icon tone-rose" aria-hidden="true">02</div>
+            <div>
+              <h3>Intermediate Coding in Python with AI</h3>
+              <p class="org">Unstop</p>
+              <p class="cert-note">Strengthened Python problem-solving and AI-assisted development fundamentals.</p>
+            </div>
+          </article>
+
+          <article class="card cert-card">
+            <div class="cert-icon tone-mint" aria-hidden="true">03</div>
+            <div>
+              <h3>Programming in C</h3>
+              <p class="org">Infosys Springboard</p>
+              <p class="cert-note">Completed structured foundations in C programming, memory concepts, and logic.</p>
+            </div>
+          </article>
+
+          <article class="card cert-card">
+            <div class="cert-icon tone-peach" aria-hidden="true">04</div>
+            <div>
+              <h3>AI for Beginners</h3>
+              <p class="org">HP LIFE</p>
+              <p class="cert-note">Explored core artificial intelligence concepts and real-world applications.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact" class="section">
+      <div class="container">
+        <div class="card contact-panel">
+          <div class="contact-info">
+            <p class="section-tag">Get in Touch</p>
+            <h2>Let's Connect</h2>
+            <p class="section-desc">Open to software engineering internships, AI/ML collaborations, Android development, and full-stack opportunities.</p>
+            <ul class="contact-list">
+              <li>
+                <span>Email:</span>
+                <a href="mailto:anushj1626@gmail.com">anushj1626@gmail.com</a>
+                <button type="button" id="copy-email" class="btn btn-outline btn-xs">Copy</button>
+              </li>
+              <li>
+                <span>Phone:</span>
+                <a href="tel:+918807354215">+91 8807354215</a>
+                <button type="button" id="copy-phone" class="btn btn-outline btn-xs">Copy</button>
+              </li>
+              <li>
+                <span>Location:</span>
+                <span>Coimbatore, Tamil Nadu, India</span>
+              </li>
+            </ul>
+            <p id="copy-status" class="copy-status" aria-live="polite"></p>
+          </div>
+
+          <div class="contact-links">
+            <a class="social-tile" href="https://www.linkedin.com/in/anushri-j-549a64323/" target="_blank" rel="noopener noreferrer">
+              <strong>LinkedIn</strong>
+              <span>linkedin.com/in/anushri-j-549a64323 &nearr;</span>
+            </a>
+            <a class="social-tile" href="https://github.com/anushrij16" target="_blank" rel="noopener noreferrer">
+              <strong>GitHub</strong>
+              <span>github.com/anushrij16 &nearr;</span>
+            </a>
+            <a class="social-tile" href="mailto:anushj1626@gmail.com">
+              <strong>Direct Email</strong>
+              <span>anushj1626@gmail.com &nearr;</span>
+            </a>
+            <a class="social-tile" href="tel:+918807354215">
+              <strong>Phone</strong>
+              <span>+91 8807354215 &nearr;</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>&copy; 2026 Anushri J &bull; Software &amp; AI Portfolio</p>
+      <p>
+        <a href="https://github.com/anushrij16" target="_blank" rel="noopener noreferrer">GitHub</a> &bull;
+        <a href="https://www.linkedin.com/in/anushri-j-549a64323/" target="_blank" rel="noopener noreferrer">LinkedIn</a> &bull;
+        <a href="mailto:anushj1626@gmail.com">Email</a>
+      </p>
+    </div>
+  </footer>
+
+  <!-- Project Details Modal -->
+  <dialog id="project-dialog" class="project-dialog" closedby="any" aria-labelledby="dialog-title">
+    <form method="dialog" class="dialog-header">
+      <div>
+        <p id="dialog-category" class="section-tag"></p>
+        <h2 id="dialog-title">Project Details</h2>
+      </div>
+      <button type="submit" class="icon-btn" aria-label="Close project details">Close</button>
+    </form>
+    <div class="dialog-body">
+      <p id="dialog-desc"></p>
+      <div class="dialog-block">
+        <h3>Technologies &amp; Stack</h3>
+        <ul id="dialog-tags" class="tag-list"></ul>
+      </div>
+      <div class="dialog-block">
+        <div class="dialog-cmd-head">
+          <h3>Clone &amp; Explore</h3>
+          <button type="button" id="copy-cmd" class="btn btn-outline btn-xs">Copy</button>
+        </div>
+        <pre role="region" aria-label="Git clone command" tabindex="0"><code id="dialog-command"></code></pre>
+        <p id="copy-cmd-status" class="copy-status" aria-live="polite"></p>
+      </div>
+    </div>
+    <div class="dialog-footer">
+      <a id="dialog-live-link" class="btn btn-secondary" href="#" target="_blank" rel="noopener noreferrer" hidden>Open Live Site &nearr;</a>
+      <a id="dialog-repo-link" class="btn btn-primary" href="#" target="_blank" rel="noopener noreferrer">Open Repository &nearr;</a>
+      <form method="dialog">
+        <button type="submit" class="btn btn-outline">Done</button>
+      </form>
+    </div>
+  </dialog>
+</body>
+</html>
