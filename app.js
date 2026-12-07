@@ -389,19 +389,33 @@ if (!CSS.supports('animation-timeline', 'scroll()') && !motionQuery.matches) {
   }
 }
 
-// Gentle Pastel Bokeh Orbs Canvas with Pause FX control (WCAG 2.2.2)
+// Gentle Pastel Snowfall & Bokeh Canvas with Pause FX control (WCAG 2.2.2)
 const canvas = document.getElementById('pastel-canvas');
 const fxToggle = document.getElementById('fx-toggle');
 const ctx = canvas?.getContext?.('2d');
 let fxPaused = motionQuery.matches || localStorage.getItem('anushri-portfolio-fx') === 'paused';
 let animFrameId = null;
 let orbs = [];
+let flakes = [];
+let lastTime = 0;
 
 const ORB_COLORS = [
-  'rgba(229, 152, 178, 0.16)',
-  'rgba(181, 163, 239, 0.16)',
-  'rgba(154, 216, 196, 0.16)',
-  'rgba(244, 196, 162, 0.14)'
+  'rgba(229, 152, 178, 0.11)',
+  'rgba(181, 163, 239, 0.11)',
+  'rgba(154, 216, 196, 0.11)',
+  'rgba(244, 196, 162, 0.10)'
+];
+
+const SNOW_TINTS_LIGHT = [
+  { core: 'rgba(255, 255, 255, 0.95)', rim: 'rgba(184, 164, 232, 0.55)' },
+  { core: 'rgba(255, 250, 253, 0.92)', rim: 'rgba(229, 152, 178, 0.50)' },
+  { core: 'rgba(246, 253, 250, 0.92)', rim: 'rgba(140, 208, 186, 0.50)' }
+];
+
+const SNOW_TINTS_DARK = [
+  { core: 'rgba(255, 255, 255, 0.92)', rim: 'rgba(197, 179, 255, 0.45)' },
+  { core: 'rgba(255, 245, 250, 0.88)', rim: 'rgba(244, 178, 199, 0.42)' },
+  { core: 'rgba(242, 255, 250, 0.88)', rim: 'rgba(159, 224, 203, 0.42)' }
 ];
 
 function syncFxState() {
@@ -411,6 +425,24 @@ function syncFxState() {
   }
 }
 
+function createFlake(randomY = false) {
+  const w = window.innerWidth;
+  const h = window.innerHeight;
+  const r = 1.8 + Math.random() * 3.0;
+  return {
+    x: Math.random() * w,
+    y: randomY ? Math.random() * h : -10 - Math.random() * 20,
+    r,
+    vy: 18 + r * 9 + Math.random() * 14,
+    swayAmp: 10 + Math.random() * 18,
+    swayFreq: 0.6 + Math.random() * 0.9,
+    phase: Math.random() * Math.PI * 2,
+    alpha: 0.55 + Math.random() * 0.4,
+    tintIdx: Math.floor(Math.random() * 3),
+    crystal: r > 3.5 && Math.random() > 0.45
+  };
+}
+
 function resizeCanvas() {
   if (!canvas) return;
   const dpr = Math.min(window.devicePixelRatio || 1, 2);
@@ -418,20 +450,44 @@ function resizeCanvas() {
   canvas.height = Math.floor(window.innerHeight * dpr);
   if (ctx) ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
-  orbs = Array.from({ length: 12 }, (_, idx) => ({
+  orbs = Array.from({ length: 10 }, (_, idx) => ({
     x: Math.random() * window.innerWidth,
     y: Math.random() * window.innerHeight,
     r: 55 + Math.random() * 75,
-    vx: (Math.random() - 0.5) * 0.25,
-    vy: (Math.random() - 0.5) * 0.25,
+    vx: (Math.random() - 0.5) * 0.22,
+    vy: (Math.random() - 0.5) * 0.22,
     color: ORB_COLORS[idx % ORB_COLORS.length]
   }));
+
+  const flakeCount = Math.min(72, Math.max(32, Math.floor(window.innerWidth / 22)));
+  flakes = Array.from({ length: flakeCount }, () => createFlake(true));
 }
 
-function drawFrame() {
+function drawCrystal(x, y, r, color) {
+  ctx.strokeStyle = color;
+  ctx.lineWidth = 1.1;
+  ctx.beginPath();
+  for (let i = 0; i < 3; i++) {
+    const angle = (Math.PI / 3) * i;
+    const dx = Math.cos(angle) * r;
+    const dy = Math.sin(angle) * r;
+    ctx.moveTo(x - dx, y - dy);
+    ctx.lineTo(x + dx, y + dy);
+  }
+  ctx.stroke();
+}
+
+function drawFrame(timestamp) {
   if (!ctx || !canvas || fxPaused) return;
+  const dt = lastTime ? Math.min(0.05, (timestamp - lastTime) / 1000) : 0.016;
+  lastTime = timestamp;
+  const t = timestamp / 1000;
+
   const w = window.innerWidth;
   const h = window.innerHeight;
+  const isDark = (document.documentElement.getAttribute('data-theme') || 'light') === 'dark';
+  const tints = isDark ? SNOW_TINTS_DARK : SNOW_TINTS_LIGHT;
+
   ctx.clearRect(0, 0, w, h);
 
   for (const orb of orbs) {
@@ -451,11 +507,41 @@ function drawFrame() {
     ctx.fill();
   }
 
+  for (let i = 0; i < flakes.length; i++) {
+    const f = flakes[i];
+    f.y += f.vy * dt;
+    const drawX = f.x + Math.sin(t * f.swayFreq + f.phase) * f.swayAmp;
+
+    if (f.y > h + 12) {
+      flakes[i] = createFlake(false);
+      continue;
+    }
+
+    const tint = tints[f.tintIdx];
+    ctx.save();
+    ctx.globalAlpha = f.alpha;
+
+    const halo = ctx.createRadialGradient(drawX, f.y, 0, drawX, f.y, f.r * 2.1);
+    halo.addColorStop(0, tint.core);
+    halo.addColorStop(0.55, tint.rim);
+    halo.addColorStop(1, 'rgba(255, 255, 255, 0)');
+    ctx.fillStyle = halo;
+    ctx.beginPath();
+    ctx.arc(drawX, f.y, f.r * 2.1, 0, Math.PI * 2);
+    ctx.fill();
+
+    if (f.crystal) {
+      drawCrystal(drawX, f.y, f.r * 1.25, tint.rim);
+    }
+    ctx.restore();
+  }
+
   animFrameId = requestAnimationFrame(drawFrame);
 }
 
 function startFx() {
   if (animFrameId) cancelAnimationFrame(animFrameId);
+  lastTime = 0;
   if (!fxPaused && ctx) {
     resizeCanvas();
     animFrameId = requestAnimationFrame(drawFrame);
